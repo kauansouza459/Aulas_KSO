@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Seu CSS -->
+    <link rel="stylesheet" href="aula-4/Assets/css/styles.css" />
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+
+    <title>Teste com JavaScript e jQuery</title>
+  </head>
+
+  <body>
+    <header>
+      <h1 class="text-center">TESTE COM JAVASCRIPT USANDO JQUERY :]</h1>
+    </header>
+
+    <div class="parent">
+      <!-- ========================== -->
+      <!-- EXEMPLO 1                  -->
+      <!-- ========================== -->
+
+      <div class="div1">
+        <h2>Exemplo 1</h2>
+
+        <form id="form-cadastro">
+          <input
+            type="text"
+            id="input-nome"
+            class="form-control mb-2"
+            placeholder="Nome"
+          />
+
+          <input
+            type="email"
+            id="input-email"
+            class="form-control mb-2"
+            placeholder="E-mail"
+          />
+
+          <button type="submit" id="btn-salvar" class="btn btn-primary">
+            Salvar
+          </button>
+        </form>
+
+        <div id="caixa-mensagem" class="alert alert-info mt-3 d-none"></div>
+      </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ================================== -->
+    <!-- SEU JAVASCRIPT                     -->
+    <!-- ================================== -->
+
+    <!---srpt para comorar o cadastrar-->
+    <script>
+      $(document).ready(function () {
+        $("#form-cadastro").on("submit", function (e) {
+          e.preventDefault();
+
+          const nome = $("#input-nome").val();
+          const email = $("#input-email").val();
+
+          $("#caixa-mensagem")
+            .removeClass("d-none alert-info alert-danger")
+            .addClass("alert-success")
+            .html(
+              `🎉 <strong>Sucesso!</strong> Cliente <u>${nome}</u> cadastrado!`,
+            )
+            .fadeOut(150)
+            .fadeIn(150)
+            .fadeOut(150)
+            .fadeIn(400);
+        });
+      });
+    </script>
+
+    <script>
+      $(document).ready(function () {
+        $("#form-cadastro").on("submit", function (e) {
+          e.preventDefault();
+          // NOVO NO EXEMPLO 8: Alterando cores e estilos via .css()
+          $("#form-cadastro").css("background-color", "#eaf5eb");
+          $("#caixa-mensagem")
+            .removeClass("d-none")
+            .css({
+              "background-color": "#d1e7dd",
+              color: "#",
+              "border-color": "#badbcc",
+            })
+            .html(
+              `🎨 <strong>Estilo Aplicado!</strong> Cliente cadastrado com sucesso.`,
+            );
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+.parent {
+display: grid;
+grid-template-columns: 1fr 3fr 2fr 3fr 1fr;
+grid-template-rows: repeat(5, 1fr);
+grid-column-gap: 0px;
+grid-row-gap: 0px;
+}
+
+.div1 { grid-area: 2 / 2 / 5 / 5; }
+
+div.div1{
+    border-color: black;
+    border-width: 2px;
+    border-style: solid;
+}
