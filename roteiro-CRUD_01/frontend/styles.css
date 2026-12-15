@@ -1,0 +1,140 @@
+/* ==========================================================================
+   CRUD 01 - Grimorio de categorias (tema Magic: The Gathering)
+   Paleta do repositorio: branco, cereja, vinho e preto. As cores de mana
+   (W U B R G) aparecem apenas nos pequenos simbolos de mana.
+   ========================================================================== */
+:root {
+  --branco: #ffffff;
+  --cereja: #c8102e;
+  --cereja-escuro: #a90d26;
+  --vinho: #6b1d2a;
+  --vinho-escuro: #4d1220;
+  --preto: #161212;
+  --texto-suave: #5b4a4d;
+  --borda: #e7d5d8;
+  --fundo-suave: #fbf4f5;
+
+  --bs-body-bg: var(--branco);
+  --bs-body-color: var(--preto);
+  --bs-link-color-rgb: 200, 16, 46;
+  --font-titulo: "Cinzel", Georgia, "Times New Roman", serif;
+}
+
+body { background: var(--branco); color: var(--preto); min-height: 100vh; }
+
+/* ---------- Cabecalho ---------- */
+.topo {
+  background: var(--vinho);
+  color: var(--branco);
+  border-bottom: 4px solid var(--cereja);
+  padding: 1.5rem 0;
+}
+.topo .selo {
+  font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .8); margin: 0 0 .25rem;
+}
+.topo h1 { font-family: var(--font-titulo); font-weight: 700; font-size: clamp(1.5rem, 4vw, 2.1rem); margin: 0; }
+.topo p.sub { margin: .25rem 0 0; color: rgba(255, 255, 255, .85); }
+
+/* ---------- Simbolos de mana ---------- */
+.pip {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  font: 700 .72rem/1 var(--font-titulo);
+  border: 2px solid var(--preto); color: var(--preto);
+  background: #f4efd9;
+}
+.pip-W { background: #f6f1d8; }
+.pip-U { background: #3a78b5; color: #fff; }
+.pip-B { background: #2a2326; color: #fff; }
+.pip-R { background: var(--cereja); color: #fff; }
+.pip-G { background: #2f7d4f; color: #fff; }
+.pip-C { background: #c9c4c5; }
+.pips { display: inline-flex; gap: .25rem; vertical-align: middle; }
+
+/* ---------- Moldura de carta (formulario) ---------- */
+.moldura {
+  background: var(--preto);
+  border-radius: 1rem;
+  padding: .6rem;
+  box-shadow: 0 4px 14px rgba(22, 18, 18, .18);
+}
+.moldura-interna {
+  background: var(--fundo-suave);
+  border: 2px solid var(--vinho);
+  border-radius: .6rem;
+  padding: .75rem;
+}
+.barra-titulo {
+  display: flex; justify-content: space-between; align-items: center; gap: .75rem;
+  background: var(--branco); border: 1px solid var(--vinho); border-radius: .5rem;
+  padding: .4rem .75rem;
+}
+.barra-titulo h2 { font: 700 1.05rem var(--font-titulo); margin: 0; color: var(--vinho); }
+.linha-tipo {
+  margin-top: .5rem; padding: .3rem .75rem; font: 600 .85rem var(--font-titulo);
+  background: var(--branco); border: 1px solid var(--vinho); border-radius: .5rem; color: var(--preto);
+}
+.caixa-texto {
+  margin-top: .5rem; padding: 1rem; background: var(--branco);
+  border: 1px solid var(--borda); border-radius: .5rem;
+}
+
+.form-label { font-weight: 600; }
+.form-control { border-color: var(--borda); }
+.form-control:focus {
+  border-color: var(--cereja); box-shadow: 0 0 0 .25rem rgba(200, 16, 46, .2);
+}
+
+/* Sugestoes de categoria */
+.sugestoes { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
+.sugestao {
+  border: 1px solid var(--vinho); background: var(--branco); color: var(--vinho);
+  border-radius: 999px; padding: .15rem .75rem; font-size: .85rem;
+}
+.sugestao:hover, .sugestao:focus-visible { background: var(--vinho); color: var(--branco); }
+
+/* ---------- Botoes ---------- */
+.btn-primary {
+  --bs-btn-bg: var(--cereja); --bs-btn-border-color: var(--cereja); --bs-btn-color: #fff;
+  --bs-btn-hover-bg: var(--cereja-escuro); --bs-btn-hover-border-color: var(--cereja-escuro); --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--cereja-escuro); --bs-btn-active-border-color: var(--cereja-escuro);
+  --bs-btn-disabled-bg: var(--cereja); --bs-btn-disabled-border-color: var(--cereja);
+  --bs-btn-focus-shadow-rgb: 200, 16, 46;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--cereja); --bs-btn-border-color: var(--cereja);
+  --bs-btn-hover-bg: var(--cereja); --bs-btn-hover-border-color: var(--cereja); --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--cereja-escuro); --bs-btn-active-border-color: var(--cereja-escuro); --bs-btn-active-color: #fff;
+  --bs-btn-focus-shadow-rgb: 200, 16, 46;
+}
+.btn-outline-secondary {
+  --bs-btn-color: var(--preto); --bs-btn-border-color: var(--preto);
+  --bs-btn-hover-bg: var(--preto); --bs-btn-hover-border-color: var(--preto); --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--preto); --bs-btn-active-border-color: var(--preto); --bs-btn-active-color: #fff;
+  --bs-btn-focus-shadow-rgb: 22, 18, 18;
+}
+.btn-outline-danger {
+  --bs-btn-color: var(--vinho); --bs-btn-border-color: var(--vinho);
+  --bs-btn-hover-bg: var(--vinho); --bs-btn-hover-border-color: var(--vinho); --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--vinho-escuro); --bs-btn-active-border-color: var(--vinho-escuro); --bs-btn-active-color: #fff;
+  --bs-btn-focus-shadow-rgb: 107, 29, 42;
+}
+
+/* ---------- Mensagens (sempre na paleta; icone/texto diferenciam o tipo) ---------- */
+.alert { border-radius: .6rem; border: 1px solid var(--borda); border-left-width: 6px; color: var(--preto); background: var(--fundo-suave); }
+.alert-success { border-color: var(--vinho); background: var(--fundo-suave); color: var(--vinho); }
+.alert-danger { border-color: var(--cereja); background: #fdecee; color: #7d0a1c; }
+.alert-info { border-color: var(--preto); background: var(--fundo-suave); color: var(--preto); }
+
+/* ---------- Tabela ---------- */
+.tabela-wrap { border: 1px solid var(--borda); border-radius: .75rem; overflow: hidden; background: var(--branco); }
+.table { margin: 0; --bs-table-striped-bg: var(--fundo-suave); --bs-table-border-color: var(--borda); }
+.table thead th { background: var(--vinho); color: var(--branco); border-color: var(--vinho-escuro); font-weight: 600; }
+.table caption { padding: .6rem 1rem; color: var(--texto-suave); caption-side: top; background: var(--fundo-suave); }
+.nome-categoria { font-weight: 600; color: var(--vinho); overflow-wrap: anywhere; }
+td.acoes { white-space: nowrap; }
+
+@media (max-width: 576px) {
+  .botoes-form .btn { flex: 1 1 100%; }
+}

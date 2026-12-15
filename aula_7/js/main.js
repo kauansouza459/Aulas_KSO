@@ -2,9 +2,8 @@ import { buscarProdutos } from './services/vitrineService.js';
 import { renderizarVitrine } from './views/vitrineView.js';
 
 async function inicializarApp() {
-  // 1ª Chamada -> Vai buscar à rede
-  const produtos = await buscarProdutos();
-  renderizarVitrine(produtos);
+  // Vitrine iniciada vazia (sem buscar produtos na API)
+  renderizarVitrine([]);
 
   // Botão para testar o cache sem dar F5
   const btn = document.getElementById('btnRecarregar');
