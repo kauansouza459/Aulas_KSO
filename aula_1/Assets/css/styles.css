@@ -1,0 +1,211 @@
+:root {
+  --branco: #ffffff;
+  --cereja: #c8102e;
+  --cereja-escuro: #a90d26;
+  --vinho: #6b1d2a;
+  --vinho-escuro: #4d1220;
+  --preto: #161212;
+  --texto-suave: #5b4a4d;
+  --borda: #e7d5d8;
+  --fundo-suave: #fbf4f5;
+
+  --bs-body-bg: var(--branco);
+  --bs-body-color: var(--preto);
+  --bs-link-color-rgb: 200, 16, 46;
+  --bs-link-hover-color-rgb: 169, 13, 38;
+}
+
+/* 1. A pagina ocupa 100% da altura da tela (Flexbox vertical) */
+body {
+  background-color: var(--branco);
+  color: var(--preto);
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 2. Cabecalho e rodape */
+header {
+  background-color: var(--vinho);
+  color: var(--branco);
+  padding: 1.25rem 1.5rem;
+  border-bottom: 4px solid var(--cereja);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+footer {
+  background-color: var(--preto);
+  color: var(--branco);
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+}
+
+footer .form-control-plaintext {
+  color: var(--branco);
+}
+
+footer .form-control:focus {
+  border-color: var(--cereja);
+  box-shadow: 0 0 0 0.25rem rgba(200, 16, 46, 0.3);
+}
+
+/* 3. Flexbox: menu lateral e conteudo principal lado a lado */
+.layout-container {
+  display: flex;
+  /* os filhos (aside e main) ficam lado a lado */
+  flex: 1;
+  /* ocupa o espaco restante entre header e footer */
+}
+
+/* 4. Blocos internos */
+aside {
+  background-color: var(--vinho-escuro);
+  width: 250px;
+  /* largura fixa do menu em telas grandes */
+  padding: 1.5rem 1rem;
+  flex-shrink: 0;
+  /* impede o menu de encolher */
+}
+
+main {
+  flex: 1;
+  /* conteudo principal ocupa o restante da largura */
+  min-width: 0;
+  /* permite que tabela e carrossel encolham sem estourar */
+  padding: 1.5rem;
+  background-color: var(--branco);
+}
+
+main h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--vinho);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--cereja);
+}
+
+/* 5. Responsividade: em telas pequenas o menu e o conteudo se empilham */
+@media (max-width: 768px) {
+  .layout-container {
+    flex-direction: column;
+  }
+
+  aside {
+    width: 100%;
+    padding: 1rem;
+  }
+
+  main {
+    padding: 1rem;
+  }
+
+  /* os botoes do menu passam a ficar em linha e quebram conforme o espaco */
+  .parent {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+}
+
+/* CSS Grid do menu lateral: 1 coluna, 5 linhas */
+.parent {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(5, 1fr);
+  grid-column-gap: 0px;
+  grid-row-gap: 20px;
+  justify-items: center;
+}
+
+.div1 {
+  grid-area: 1 / 1 / 2 / 2;
+}
+
+.div2 {
+  grid-area: 2 / 1 / 3 / 2;
+}
+
+.div3 {
+  grid-area: 3 / 1 / 4 / 2;
+}
+
+.div4 {
+  grid-area: 4 / 1 / 5 / 2;
+}
+
+.div5 {
+  grid-area: 5 / 1 / 6 / 2;
+}
+
+/* Botoes do menu (Bootstrap outline-light sobre fundo vinho) */
+aside .btn-outline-light {
+  --bs-btn-hover-bg: var(--cereja);
+  --bs-btn-hover-border-color: var(--cereja);
+  --bs-btn-hover-color: var(--branco);
+  --bs-btn-active-bg: var(--cereja-escuro);
+  --bs-btn-active-border-color: var(--cereja-escuro);
+  min-width: 8rem;
+}
+
+/* Carrossel */
+.carousel {
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background-color: var(--fundo-suave);
+}
+
+.carousel-item img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.carousel-indicators [data-bs-target] {
+  background-color: var(--cereja);
+}
+
+/* Tabela: cabecalho vinho, listras suaves */
+.table-tema {
+  --bs-table-bg: var(--branco);
+  --bs-table-color: var(--preto);
+  --bs-table-striped-bg: var(--fundo-suave);
+  --bs-table-striped-color: var(--preto);
+  --bs-table-hover-bg: #f3e3e6;
+  --bs-table-border-color: var(--borda);
+  border: 1px solid var(--borda);
+}
+
+.table-tema thead th {
+  background-color: var(--vinho);
+  color: var(--branco);
+  border-color: var(--vinho-escuro);
+  font-weight: 600;
+}
+
+/* Checkboxes */
+.checkbox-container {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--fundo-suave);
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+}
+
+.form-check-input:checked {
+  background-color: var(--cereja);
+  border-color: var(--cereja);
+}
+
+.form-check-input:focus {
+  border-color: var(--cereja);
+  box-shadow: 0 0 0 0.25rem rgba(200, 16, 46, 0.25);
+}

@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Aula 6 - Leitura de formulario com jQuery
+   Identidade visual do repositorio: branco, vermelho cereja, vermelho vinho
+   e preto. Cada projeto e autocontido, por isso as variaveis ficam aqui.
+   ========================================================================== */
+
+:root {
+  --branco: #ffffff;
+  --cereja: #c8102e;
+  --cereja-escuro: #a90d26;
+  --vinho: #6b1d2a;
+  --vinho-escuro: #4d1220;
+  --preto: #161212;
+  --texto-suave: #5b4a4d;
+  --borda: #e7d5d8;
+  --fundo-suave: #fbf4f5;
+
+  --bs-body-bg: var(--branco);
+  --bs-body-color: var(--preto);
+}
+
+body {
+  background-color: var(--branco);
+  color: var(--preto);
+  min-height: 100vh;
+}
+
+.pagina {
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+.cartao {
+  background-color: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(22, 18, 18, 0.06);
+}
+
+.cartao-cabecalho {
+  background-color: var(--vinho);
+  color: var(--branco);
+  border-bottom: 4px solid var(--cereja);
+  padding: 1rem 1.5rem;
+}
+
+.cartao-cabecalho h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.cartao-corpo {
+  padding: 1.5rem;
+}
+
+.form-control {
+  border-color: var(--borda);
+}
+
+.form-control:focus {
+  border-color: var(--cereja);
+  box-shadow: 0 0 0 0.25rem rgba(200, 16, 46, 0.2);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--cereja);
+  --bs-btn-border-color: var(--cereja);
+  --bs-btn-color: var(--branco);
+  --bs-btn-hover-bg: var(--cereja-escuro);
+  --bs-btn-hover-border-color: var(--cereja-escuro);
+  --bs-btn-hover-color: var(--branco);
+  --bs-btn-active-bg: var(--cereja-escuro);
+  --bs-btn-active-border-color: var(--cereja-escuro);
+  --bs-btn-focus-shadow-rgb: 200, 16, 46;
+}
+
+/* Mensagem de retorno do formulario */
+#caixa-mensagem {
+  background-color: var(--fundo-suave);
+  color: var(--vinho);
+  border: 1px solid var(--vinho);
+  border-left-width: 6px;
+  overflow-wrap: anywhere; /* nomes/e-mails longos nao estouram o card */
+}

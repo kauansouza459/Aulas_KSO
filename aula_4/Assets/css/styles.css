@@ -1,0 +1,122 @@
+/* ==========================================================================
+   Aula 4 - JavaScript e jQuery (formulario + CSS Grid)
+   Identidade visual do repositorio: branco, vermelho cereja, vermelho vinho
+   e preto. Cada projeto e autocontido, por isso as variaveis ficam aqui.
+   ========================================================================== */
+
+:root {
+  --branco: #ffffff;
+  --cereja: #c8102e;
+  --cereja-escuro: #a90d26;
+  --vinho: #6b1d2a;
+  --vinho-escuro: #4d1220;
+  --preto: #161212;
+  --texto-suave: #5b4a4d;
+  --borda: #e7d5d8;
+  --fundo-suave: #fbf4f5;
+
+  --bs-body-bg: var(--branco);
+  --bs-body-color: var(--preto);
+}
+
+body {
+  background-color: var(--branco);
+  color: var(--preto);
+  min-height: 100vh;
+}
+
+header {
+  background-color: var(--vinho);
+  color: var(--branco);
+  padding: 1.25rem 1rem;
+  border-bottom: 4px solid var(--cereja);
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.6vw + 0.5rem, 1.75rem);
+  font-weight: 700;
+}
+
+/* Grid de 5 colunas x 5 linhas; o exemplo ocupa o miolo (areas 2/2 ate 5/5) */
+.parent {
+  display: grid;
+  grid-template-columns: 1fr 3fr 2fr 3fr 1fr;
+  grid-template-rows: repeat(5, 1fr);
+  grid-column-gap: 0px;
+  grid-row-gap: 0px;
+  padding: 2rem 0;
+}
+
+.div1 {
+  grid-area: 2 / 2 / 5 / 5;
+}
+
+div.div1 {
+  border-color: var(--preto);
+  border-width: 2px;
+  border-style: solid;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  background-color: var(--branco);
+}
+
+.div1 h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--vinho);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--cereja);
+}
+
+.form-control {
+  border-color: var(--borda);
+}
+
+.form-control:focus {
+  border-color: var(--cereja);
+  box-shadow: 0 0 0 0.25rem rgba(200, 16, 46, 0.2);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--cereja);
+  --bs-btn-border-color: var(--cereja);
+  --bs-btn-color: var(--branco);
+  --bs-btn-hover-bg: var(--cereja-escuro);
+  --bs-btn-hover-border-color: var(--cereja-escuro);
+  --bs-btn-hover-color: var(--branco);
+  --bs-btn-active-bg: var(--cereja-escuro);
+  --bs-btn-active-border-color: var(--cereja-escuro);
+  --bs-btn-focus-shadow-rgb: 200, 16, 46;
+}
+
+/* Caixa de mensagem: as cores aplicadas por .css() no jQuery tambem seguem a paleta */
+#caixa-mensagem {
+  background-color: var(--fundo-suave);
+  color: var(--vinho);
+  border: 1px solid var(--vinho);
+  border-left-width: 6px;
+}
+
+/* Responsividade: em telas pequenas o exemplo ocupa a largura toda */
+@media (max-width: 992px) {
+  .parent {
+    grid-template-columns: 1fr 6fr 1fr;
+    grid-template-rows: auto;
+  }
+
+  .div1 {
+    grid-area: auto / 2 / auto / 3;
+  }
+}
+
+@media (max-width: 576px) {
+  .parent {
+    grid-template-columns: 0.5rem 1fr 0.5rem;
+  }
+
+  div.div1 {
+    padding: 1rem;
+  }
+}
